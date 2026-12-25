@@ -1,0 +1,6 @@
+case_id,reset,enable,input_a,input_b,expected_output,data_origin,notes
+SYN_EMPTY_01,0,1,,1,,synthetic,Missing input_a (empty field); must raise validation error without silent replacement
+SYN_EMPTY_02,,1,1,1,,synthetic,Missing reset (empty field); must raise validation error without silent replacement
+SYN_CONST_01,0,1,2,1,0,synthetic,Constraint violation: input_a=2 is outside binary domain {0, 1}
+SYN_CONST_02,0,1,1,x,0,synthetic,Constraint violation: input_b='x' is non-binary / invalid token
+SYN_CONST_03,-1,1,1,1,0,synthetic,Constraint violation: reset=-1 is outside binary domain {0, 1}

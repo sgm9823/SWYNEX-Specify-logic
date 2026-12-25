@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SWYNEX Task 01 — Digital Controller Result Summary</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 28px;
+      display: flex;
+      justify-content: center;
+    }
+    .card {
+      width: 980px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    h1 { font-size: 24px; color: #f8fafc; }
+    .badge {
+      background: #064e3b;
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .equation {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-family: "Consolas", monospace;
+      font-size: 16px;
+      color: #e0f2fe;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+    }
+    h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 6px 8px;
+      text-align: center;
+      border-bottom: 1px solid #1e293b;
+    }
+    th {
+      background: #334155;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    td.left, th.left { text-align: left; }
+    tr.high {
+      background: rgba(16, 185, 129, 0.16);
+      font-weight: 700;
+      color: #a7f3d0;
+    }
+    .pass {
+      color: #34d399;
+      font-weight: 700;
+    }
+    .notes {
+      margin-top: 16px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+    .notes strong { color: #f8fafc; }
+    .footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div>
+        <div class="eyebrow">SWYNEX Technologies · VLSI Design Internship · Task 01</div>
+        <h1>Simulated Digital Controller — Logic Specification</h1>
+      </div>
+      <div class="badge">✓ 11 / 11 Tests PASSED</div>
+    </div>
+
+    <div class="equation">
+      Y = (~reset) &amp; enable &amp; input_a &amp; input_b &nbsp;&nbsp;|&nbsp;&nbsp; Priority: reset (active-high) &gt; enable &gt; (input_a &amp; input_b)
+    </div>
+
+    <div class="grid">
+      <div>
+        <h2>Verified Truth Table (16 / 16 Match)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>case_id</th><th>rst</th><th>en</th><th>a</th><th>b</th><th>exp</th><th>obs</th><th>status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>T01</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T02</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T03</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T04</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T05</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T06</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T07</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr class="high"><td>T08</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td class="pass">PASS</td></tr>
+            <tr><td>T09</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T10</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T11</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T12</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T13</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T14</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T15</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+            <tr><td>T16</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td class="pass">PASS</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h2>Key Validation Evidence</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th class="left">Test Case</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>T01</td><td class="left">Normal input (T08 → output=1)</td><td class="pass">PASS</td></tr>
+            <tr><td>T02</td><td class="left">Missing input (SYN_EMPTY_01 → error)</td><td class="pass">PASS</td></tr>
+            <tr><td>T03</td><td class="left">Constraint violation (input_a=2 → error)</td><td class="pass">PASS</td></tr>
+            <tr><td>T04</td><td class="left">Exhaustive 16-row truth table match</td><td class="pass">PASS</td></tr>
+            <tr><td>T05</td><td class="left">Active-high reset override (T09–T16)</td><td class="pass">PASS</td></tr>
+            <tr><td>T06</td><td class="left">Enable gating check (T01–T04)</td><td class="pass">PASS</td></tr>
+            <tr><td>T07</td><td class="left">Missing reset field rejected</td><td class="pass">PASS</td></tr>
+            <tr><td>T08</td><td class="left">Non-binary token 'x' rejected</td><td class="pass">PASS</td></tr>
+            <tr><td>T09</td><td class="left">Negative value (-1) rejected</td><td class="pass">PASS</td></tr>
+            <tr><td>T10</td><td class="left">8-cycle synchronous posedge clk trace</td><td class="pass">PASS</td></tr>
+            <tr><td>T11</td><td class="left">Input SHA-256 immutability verified</td><td class="pass">PASS</td></tr>
+          </tbody>
+        </table>
+
+        <div class="notes">
+          <strong>Clock / Reset Assumptions:</strong><br />
+          • Single clock domain, rising-edge triggered (<code>posedge clk</code>)<br />
+          • Active-high synchronous reset; power-on state <code>q = 0</code><br />
+          • No silent imputation or coercion of invalid inputs<br />
+          • Reference Verilog-2001 RTL included (not simulated locally; no Verilog simulator installed)
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Synthetic practice data only · No PII or credentials</span>
+      <span>Verified with Python 3.12 stdlib · #SWYNEX #Internship</span>
+    </div>
+  </div>
+</body>
+</html>

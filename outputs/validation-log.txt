@@ -1,0 +1,46 @@
+=== Swynex VLSI Design Internship — Task 01 Validation Run ===
+Timestamp (UTC): 2026-12-25T09:42:07Z
+Python: 3.12.10 (Windows-10-10.0.19045-SP0)
+
+[1] Supplied & synthetic input integrity (SHA-256)
+  - inputs/practice-data.csv: 7a358bd7251c17477e35b2c593c00665e767ce73ebf6adb126824e3466dd7dd9
+  - inputs/data-dictionary.csv: d94ec6ed805241ef5eef3900079efd24127a9f59687fb08859230598ea188862
+  - inputs/validation-template.csv: 93cc6c97c1bf459218ee5c716788b063b0240bb67ba1f52e2925fc3b3b94d5e7
+  - inputs/synthetic-edge-cases.csv: 14d3ea24ba51febc8d44ae328a9563e4f8385196c8aa23ac5a20185275354f09
+
+[2] Loaded practice-data.csv: 16 rows
+    Loaded synthetic-edge-cases.csv: 5 rows
+
+[3] Wrote outputs/truth-table.csv (16 rows)
+    Matches: 16/16 | Output=1 cases: ['T08']
+
+[4] Wrote outputs/clock-reset-trace.csv (8 cycles)
+    Clock/reset sequence matches: 8/8
+
+[5] Validation Test Cases
+  [PASS] T01 (Normal input (practice-data.csv case T08: reset=0, enable=1, input_a=1, input_b=1)): expected=output=1 | observed=output=1
+         evidence: outputs/truth-table.csv row T08; rule=enabled_and_high; match=PASS
+  [PASS] T02 (Missing or empty input (synthetic SYN_EMPTY_01: input_a blank, expected_output blank)): expected=Reject with MissingInputError naming input_a (no silent default) | observed=MissingInputError: case_id=SYN_EMPTY_01: empty or missing value for field 'input_a'
+         evidence: inputs/synthetic-edge-cases.csv row SYN_EMPTY_01; outputs/validation-log.txt
+  [PASS] T03 (Constraint violation (synthetic SYN_CONST_01: input_a=2 outside {0, 1})): expected=Reject with ConstraintViolationError for binary domain {0, 1} | observed=ConstraintViolationError: case_id=SYN_CONST_01: field 'input_a' value '2' violates binary domain {0, 1}
+         evidence: inputs/synthetic-edge-cases.csv row SYN_CONST_01; outputs/validation-log.txt
+  [PASS] T04 (Exhaustive truth table (all 16 rows T01-T16 in practice-data.csv)): expected=16/16 match; only T08 outputs 1 | observed=16/16 match; output=1 rows=['T08']
+         evidence: outputs/truth-table.csv (T01-T16)
+  [PASS] T05 (Active-high reset override (practice-data.csv T09-T16, incl. T16 reset=1,enable=1,a=1,b=1)): expected=8/8 rows output 0 regardless of enable/input_a/input_b | observed=8/8 rows output 0; nonzero=[]
+         evidence: outputs/truth-table.csv (T09-T16); T16 rule=reset_active_override
+  [PASS] T06 (Enable gating (practice-data.csv T01-T04, incl. T04 reset=0,enable=0,a=1,b=1)): expected=4/4 rows output 0 when enable=0 | observed=4/4 rows output 0; nonzero=[]
+         evidence: outputs/truth-table.csv (T01-T04); T04 rule=enable_low_gated
+  [PASS] T07 (Missing reset input (synthetic SYN_EMPTY_02: reset blank)): expected=Reject with MissingInputError naming reset | observed=MissingInputError: case_id=SYN_EMPTY_02: empty or missing value for field 'reset'
+         evidence: inputs/synthetic-edge-cases.csv row SYN_EMPTY_02
+  [PASS] T08 (Non-binary token violation (synthetic SYN_CONST_02: input_b='x')): expected=Reject with ConstraintViolationError naming input_b='x' | observed=ConstraintViolationError: case_id=SYN_CONST_02: field 'input_b' value 'x' violates binary domain {0, 1}
+         evidence: inputs/synthetic-edge-cases.csv row SYN_CONST_02
+  [PASS] T09 (Negative value constraint violation (synthetic SYN_CONST_03: reset=-1)): expected=Reject with ConstraintViolationError naming reset=-1 | observed=ConstraintViolationError: case_id=SYN_CONST_03: field 'reset' value '-1' violates binary domain {0, 1}
+         evidence: inputs/synthetic-edge-cases.csv row SYN_CONST_03
+  [PASS] T10 (Synchronous rising-edge clock/reset sequence (8-cycle trace C01-C08)): expected=8/8 clock cycles match expected registered q (reset overrides mid-run) | observed=8/8 cycles match; failures=[]
+         evidence: outputs/clock-reset-trace.csv (C01-C08, incl. C06 prev=0->next=1 and C07 prev=1->next=0)
+  [PASS] T11 (Original input file immutability check (SHA-256 pre vs post run)): expected=All 4 input file SHA-256 checksums unchanged | observed=All unchanged
+         evidence: practice-data.csv sha256=7a358bd7251c1747...
+
+[6] Summary: 11/11 validation tests PASSED
+    Wrote outputs/validation-results.csv
+    Wrote outputs/validation-log.txt

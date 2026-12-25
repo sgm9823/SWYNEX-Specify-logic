@@ -1,0 +1,17 @@
+case_id,reset,enable,input_a,input_b,expected_output,observed_output,match_status,rule_applied
+T01,0,0,0,0,0,0,PASS,enable_low_gated
+T02,0,0,0,1,0,0,PASS,enable_low_gated
+T03,0,0,1,0,0,0,PASS,enable_low_gated
+T04,0,0,1,1,0,0,PASS,enable_low_gated
+T05,0,1,0,0,0,0,PASS,enabled_and_low
+T06,0,1,0,1,0,0,PASS,enabled_and_low
+T07,0,1,1,0,0,0,PASS,enabled_and_low
+T08,0,1,1,1,1,1,PASS,enabled_and_high
+T09,1,0,0,0,0,0,PASS,reset_active_override
+T10,1,0,0,1,0,0,PASS,reset_active_override
+T11,1,0,1,0,0,0,PASS,reset_active_override
+T12,1,0,1,1,0,0,PASS,reset_active_override
+T13,1,1,0,0,0,0,PASS,reset_active_override
+T14,1,1,0,1,0,0,PASS,reset_active_override
+T15,1,1,1,0,0,0,PASS,reset_active_override
+T16,1,1,1,1,0,0,PASS,reset_active_override

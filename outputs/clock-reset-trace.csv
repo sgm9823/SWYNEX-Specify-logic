@@ -1,0 +1,9 @@
+cycle,vector_label,reset,enable,input_a,input_b,prev_q,expected_q,next_q,match_status,rule_applied
+1,C01_reset_idle,1,0,0,0,0,0,0,PASS,reset_active_override
+2,C02_reset_dominance,1,1,1,1,0,0,0,PASS,reset_active_override
+3,C03_release_disabled,0,0,1,1,0,0,0,PASS,enable_low_gated
+4,C04_enabled_partial_a,0,1,1,0,0,0,0,PASS,enabled_and_low
+5,C05_enabled_partial_b,0,1,0,1,0,0,0,PASS,enabled_and_low
+6,C06_enabled_both_high,0,1,1,1,0,1,1,PASS,enabled_and_high
+7,C07_mid_run_reset,1,1,1,1,1,0,0,PASS,reset_active_override
+8,C08_post_reset_high,0,1,1,1,0,1,1,PASS,enabled_and_high
